@@ -1,9 +1,10 @@
+// Define main function (script entry)
 //function main(config, profileName) {
 //  return config;
 //}
 
 function main(config) {
-  const proxyPolicy = "节点选择"; // 你的代理策略组名称
+  const proxyPolicy = "Default Proxy"; // 你的代理策略组名称
 
   config.rules = config.rules || [];
 
@@ -12,9 +13,9 @@ function main(config) {
     return typeof rule !== "string" || !rule.includes("lbkrs.com");
   });
 
-  // 极致精简：只针对 api-gl.lbkrs.com 这一个交易接口强制代理
+  // 极致精简：只针对这一个交易接口强制代理
 const newRules = [
-    `DOMAIN,ws-gl.lbkrs.com,${proxyPolicy}`,     // 走代理
+    `DOMAIN,geotest.lbkrs.com,${proxyPolicy}`
     ];
 
   // 将这唯一的一条规则插入到所有规则的最前面
