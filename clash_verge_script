@@ -15,7 +15,8 @@ function main(config) {
 
   // 极致精简：只针对这一个交易接口强制代理
 const newRules = [
-    `DOMAIN,geotest.lbkrs.com,${proxyPolicy}`
+    `DOMAIN,geotest.lbkrs.com,${proxyPolicy}`, //longbridge
+    `DOMAIN,bybit.eu,${proxyPolicy}` //bybit eu
     ];
 
   // 将这唯一的一条规则插入到所有规则的最前面
