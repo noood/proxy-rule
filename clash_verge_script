@@ -1,25 +1,34 @@
-// Define main function (script entry)
-//function main(config, profileName) {
-//  return config;
-//}
-
 function main(config) {
-  const proxyPolicy = "Default Proxy"; // 你的代理策略组名称
+  const proxyPolicy = "节点选择"; // 你的代理策略组名称
 
   config.rules = config.rules || [];
 
-  // 清理之前测试残留的 lbkrs 相关规则，防止每次保存重复堆积
+  // 1. 把所有需要管理的域名放进一个数组里，方便以后随时增删
+  const targetDomains = [
+    "lbkrs.com", // 包含长桥，用于清理旧规则
+    "bybit.eu",
+    "paypal.com",
+    "okx.com",
+    "binance.com"
+  ];
+
+  // 2. 清理之前残留的规则，防止重复堆积
   config.rules = config.rules.filter((rule) => {
-    return typeof rule !== "string" || !rule.includes("lbkrs.com");
+    if (typeof rule !== "string") return true; 
+    // 只要当前规则字符串里包含了目标数组中的任意一个域名，就剔除掉
+    return !targetDomains.some(domain => rule.includes(domain));
   });
 
-  // 极致精简：只针对这一个交易接口强制代理
-const newRules = [
-    `DOMAIN,geotest.lbkrs.com,${proxyPolicy}`, //longbridge
-    `DOMAIN,bybit.eu,${proxyPolicy}` //bybit eu
-    ];
+  // 3. 构造新的分流规则（注意匹配类型的区分）
+  const newRules = [
+    `DOMAIN,geotest.lbkrs.com,${proxyPolicy}`,       // [精确匹配] longbridge 特定风控接口
+    `DOMAIN-SUFFIX,bybit.eu,${proxyPolicy}`,         // [后缀匹配] bybit eu 及其所有子域名
+    `DOMAIN-SUFFIX,paypal.com,${proxyPolicy}`,       // [后缀匹配] paypal uk 及其所有子域名
+    `DOMAIN-SUFFIX,okx.com,${proxyPolicy}`,          // [后缀匹配] okx 及其所有子域名
+    `DOMAIN-SUFFIX,binance.com,${proxyPolicy}`       // [后缀匹配] binance 及其所有子域名
+  ];
 
-  // 将这唯一的一条规则插入到所有规则的最前面
+  // 4. 将这些高优先级规则置顶
   config.rules = [...newRules, ...config.rules];
 
   return config;
