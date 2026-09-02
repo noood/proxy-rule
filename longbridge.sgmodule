@@ -1,15 +1,13 @@
-#!url=https://raw.githubusercontent.com/noood/lbrule/main/longbridge.sgmodule
-#!name=Longbridge Proxy
-#!desc=Route Longbridge traffic through proxy
-
-#![Rule]
-#!RULE-SET,https://cdn.jsdelivr.net/gh/HuTaoo29/Passwall@main/rules/longbridge.list,PROXY
-#!add to ss: shadowrocket://install?module=https://example.com/longbridge.sgmodule
-
-
-#!name=长桥精准分流
-#!desc=仅将长桥交易 WebSocket
+#!name=精准分流模块 (长桥/Bybit/PayPal)
+#!desc=将特定金融交易接口与平台强制走代理
 #!system=ios
 
 [Rule]
+# 1. 长桥特定风控接口 (仅精确匹配)
 DOMAIN,geotest.lbkrs.com,PROXY
+
+# 2. Bybit EU 及所有子域名 (后缀匹配)
+DOMAIN-SUFFIX,bybit.eu,PROXY
+
+# 3. PayPal 及所有子域名 (后缀匹配)
+DOMAIN-SUFFIX,paypal.com,PROXY
