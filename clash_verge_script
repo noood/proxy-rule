@@ -1,34 +1,39 @@
 function main(config) {
-  const proxyPolicy = "节点选择"; // 你的代理策略组名称
+  const proxyPolicy = "Default Proxy"; // 你的代理策略组名称
 
-  config.rules = config.rules || [];
+  // 1. 精准匹配列表 -> 自动生成 DOMAIN 规则
+  const exactDomains = [
+    "api.lbkrs.com",
+    "trade-tbhk.iotaskyt.com",
+    "cash-plus-tbhk.iotaskyt.com",
+    "geo.skytigris.cn"
+  ];
 
-  // 1. 把所有需要管理的域名放进一个数组里，方便以后随时增删
-  const targetDomains = [
-    "lbkrs.com", // 包含长桥，用于清理旧规则
+  // 2. 后缀匹配列表 -> 自动生成 DOMAIN-SUFFIX 规则
+  const suffixDomains = [
+    "tigersecurities.com",
+    "tigerhkgo.com",
     "bybit.eu",
     "paypal.com",
     "okx.com",
     "binance.com"
   ];
 
-  // 2. 清理之前残留的规则，防止重复堆积
+  config.rules = config.rules || [];
+
+  // 3. 合并两份名单，统一清理原有的同名冲突/重复规则
+  const allTargets = [...exactDomains, ...suffixDomains];
   config.rules = config.rules.filter((rule) => {
-    if (typeof rule !== "string") return true; 
-    // 只要当前规则字符串里包含了目标数组中的任意一个域名，就剔除掉
-    return !targetDomains.some(domain => rule.includes(domain));
+    if (typeof rule !== "string") return true;
+    return !allTargets.some((domain) => rule.includes(domain));
   });
 
-  // 3. 构造新的分流规则（注意匹配类型的区分）
+  // 4. 分别生成对应类型的规则并置顶
   const newRules = [
-    `DOMAIN,geotest.lbkrs.com,${proxyPolicy}`,       // [精确匹配] longbridge 特定风控接口
-    `DOMAIN-SUFFIX,bybit.eu,${proxyPolicy}`,         // [后缀匹配] bybit eu 及其所有子域名
-    `DOMAIN-SUFFIX,paypal.com,${proxyPolicy}`,       // [后缀匹配] paypal uk 及其所有子域名
-    `DOMAIN-SUFFIX,okx.com,${proxyPolicy}`,          // [后缀匹配] okx 及其所有子域名
-    `DOMAIN-SUFFIX,binance.com,${proxyPolicy}`       // [后缀匹配] binance 及其所有子域名
+    ...exactDomains.map((domain) => `DOMAIN,${domain},${proxyPolicy}`),
+    ...suffixDomains.map((domain) => `DOMAIN-SUFFIX,${domain},${proxyPolicy}`)
   ];
 
-  // 4. 将这些高优先级规则置顶
   config.rules = [...newRules, ...config.rules];
 
   return config;
