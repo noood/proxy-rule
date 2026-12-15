@@ -1,10 +1,11 @@
-#!name=精准分流模块 (长桥/Bybit/PayPal)
 #!desc=将特定金融交易接口与平台强制走代理
 #!system=ios
 
 [Rule]
 # 1. 长桥特定风控接口 (仅精确匹配)
 DOMAIN,api.lbkrs.com,PROXY
+DOMAIN,trade-tbhk.iotaskyt.com,PROXY
+DOMAIN,cash-plus-tbhk.iotaskyt.com,PROXY
 
 # 2. Bybit EU 及所有子域名 (后缀匹配)
 DOMAIN-SUFFIX,bybit.eu,PROXY
