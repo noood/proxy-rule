@@ -3,12 +3,16 @@
 #!system=ios
 
 [Rule]
-# 1. 长桥特定风控接口 (仅精确匹配)
+# 1. 长桥老虎
 DOMAIN,api.lbkrs.com,PROXY
-DOMAIN,trade-tbhk.iotaskyt.com,PROXY #stock
-DOMAIN,cash-plus-tbhk.iotaskyt.com,PROXY #cash fund
-DOMAIN-SUFFIX,tigersecurities.com,PROXY #deposit
-DOMAIN,geo.skytigris.cn,PROXY #deposit
+DOMAIN,trade-tbhk.iotaskyt.com,PROXY 
+#stock
+DOMAIN,cash-plus-tbhk.iotaskyt.com,PROXY 
+#cash fund
+DOMAIN-SUFFIX,tigersecurities.com,PROXY 
+#deposit
+DOMAIN,geo.skytigris.cn,PROXY 
+#deposit
 
 # 2. Bybit EU 及所有子域名 (后缀匹配)
 DOMAIN-SUFFIX,bybit.eu,PROXY
