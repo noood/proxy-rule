@@ -6,7 +6,8 @@ function main(config) {
     "api.lbkrs.com",
     "trade-tbhk.iotaskyt.com",
     "cash-plus-tbhk.iotaskyt.com",
-    "geo.skytigris.cn"
+    "geo.skytigris.cn",
+    "marketing.skytigris.cn"
   ];
 
   // 2. 后缀匹配列表 -> 自动生成 DOMAIN-SUFFIX 规则
