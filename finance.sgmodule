@@ -13,6 +13,8 @@ DOMAIN-SUFFIX,tigersecurities.com,PROXY
 #deposit
 DOMAIN,geo.skytigris.cn,PROXY 
 #deposit
+DOMAIN-SUFFIX,tigerhkgo.com,PROXY
+#docs
 
 # 2. Bybit EU 及所有子域名 (后缀匹配)
 DOMAIN-SUFFIX,bybit.eu,PROXY
